@@ -1,0 +1,24 @@
+databases:
+  - name: pandalfinder-db
+    plan: free
+    databaseName: pandalfinder
+    user: pandalfinder
+
+services:
+  - type: web
+    name: pandalfinder
+    plan: free
+    runtime: python
+    buildCommand: bash build.sh
+    startCommand: gunicorn config.wsgi:application --bind 0.0.0.0:$PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.14.10
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: pandalfinder-db
+          property: connectionString
