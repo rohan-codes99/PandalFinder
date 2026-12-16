@@ -1,0 +1,66 @@
+{% extends 'accounts/base.html' %}
+{% block title %}Explore pandals — PandalFinder{% endblock %}
+{% block content %}
+<main class="directory">
+  <div class="directory-heading">
+    <span class="step-label">YOUR GUIDE TO FESTIVAL DESTINATIONS</span>
+    <h1>Find your next <em>celebration.</em></h1>
+    <p>Search festival destinations by name, city, area, or festival type.</p>
+  </div>
+
+  <form class="directory-filter-form" method="get" role="search" aria-label="Search and filter pandals">
+    <div class="directory-search-row">
+      <label class="sr-only" for="pandal-search">Search pandals</label>
+      <input id="pandal-search" type="search" name="q" value="{{ query }}" placeholder="Search by pandal name, city, or area" autocomplete="off">
+      <button class="button button-dark" type="submit">Search pandals <span aria-hidden="true">⌕</span></button>
+    </div>
+    <div class="directory-filter-row">
+      <label class="directory-select" for="city-filter">
+        <span>City</span>
+        <select id="city-filter" name="city">
+          <option value="">All cities</option>
+          {% for city_option in cities %}<option value="{{ city_option }}" {% if selected_city == city_option %}selected{% endif %}>{{ city_option }}</option>{% endfor %}
+        </select>
+      </label>
+      <label class="directory-select" for="area-filter">
+        <span>Area</span>
+        <select id="area-filter" name="area">
+          <option value="">All areas</option>
+          {% for area_option in areas %}<option value="{{ area_option }}" {% if selected_area == area_option %}selected{% endif %}>{{ area_option }}</option>{% endfor %}
+        </select>
+      </label>
+      <label class="directory-select" for="category-filter">
+        <span>Festival type</span>
+        <select id="category-filter" name="category">
+          <option value="">All festival types</option>
+          {% for category_value, category_label in categories %}<option value="{{ category_value }}" {% if selected_category == category_value %}selected{% endif %}>{{ category_label }}</option>{% endfor %}
+        </select>
+      </label>
+      <button class="filter-apply" type="submit">Apply filters</button>
+      {% if query or selected_city or selected_area or selected_category %}<a class="filter-clear" href="{% url 'pandal_list' %}">Clear filters</a>{% endif %}
+    </div>
+  </form>
+
+  {% if pandals %}
+    <div class="pandal-grid">
+      {% for pandal in pandals %}
+        {% include 'accounts/partials/pandal_card.html' with pandal=pandal %}
+      {% endfor %}
+    </div>
+  {% elif query or selected_city or selected_area or selected_category %}
+    <div class="empty-state">
+      <span class="feature-icon" aria-hidden="true">⌕</span>
+      <h2>No pandals match those filters</h2>
+      <p>Try a different search or clear the filters to see every pandal.</p>
+      <a class="button button-dark" href="{% url 'pandal_list' %}">Clear filters</a>
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <span class="feature-icon" aria-hidden="true">✳</span>
+      <h2>The directory is waiting for its first pandal</h2>
+      <p>Add a pandal through Django admin and it will appear here.</p>
+    </div>
+  {% endif %}
+</main>
+{% endblock %}
+

@@ -1,0 +1,9 @@
+{% extends 'accounts/base.html' %}
+{% block title %}Log in — PandalFinder{% endblock %}
+{% block content %}<main class="auth-layout"><section class="auth-aside"><div class="eyebrow"><span class="spark">✳</span> WELCOME BACK</div><h1>Your next<br><em>memory</em><br>awaits.</h1><p>Pick up where you left off and get back to discovering the places that make a celebration special.</p><div class="aside-art"><span>✦</span><b>✳</b><i>✦</i></div><div class="aside-note">The best stories start with a place.</div></section><section class="auth-panel"><div class="auth-heading"><span class="step-label">GOOD TO SEE YOU</span><h2>Welcome back</h2><p>Log in to your PandalFinder account.</p></div>
+  <form method="post" class="auth-form">{% csrf_token %}<input type="hidden" name="next" value="{{ next }}">{% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+    <div class="field"><label for="id_username">Username</label>{{ form.username }}{% if form.username.errors %}<div class="field-error">{{ form.username.errors|striptags }}</div>{% endif %}</div>
+    <div class="field"><label for="id_password">Password</label><div class="password-input-wrap">{{ form.password }}<button class="password-toggle" type="button" data-password-toggle="id_password" aria-controls="id_password" aria-label="Show password" aria-pressed="false">Show</button></div>{% if form.password.errors %}<div class="field-error">{{ form.password.errors|striptags }}</div>{% endif %}</div>
+    <button class="button button-dark submit-button" type="submit">Log in <span>↗</span></button>
+  </form><div class="auth-switch">New to PandalFinder? <a href="{% url 'signup' %}">Create an account</a></div>
+</section></main>{% endblock %}

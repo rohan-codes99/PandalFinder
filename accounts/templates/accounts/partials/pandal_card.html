@@ -1,0 +1,23 @@
+<article class="pandal-card">
+  <a class="pandal-card-link" href="{% url 'pandal_detail' pandal.pk %}">
+    <span class="card-photo-wrap">
+      {% if pandal.photo %}<img class="pandal-card-photo" src="{{ pandal.photo.url }}" alt="{{ pandal.name }} pandal">{% else %}<span class="card-photo-placeholder" aria-hidden="true">✳</span>{% endif %}
+      <span class="card-location-badges"><span class="card-city">{{ pandal.city }}</span>{% if pandal.area %}<span class="card-area">{{ pandal.area }}</span>{% endif %}</span>
+    </span>
+    <span class="card-content">
+      <span class="card-kicker">{{ pandal.get_festival_category_display|upper }}</span>
+      {% if pandal.name_marathi %}<strong class="card-title" lang="mr">{{ pandal.name_marathi }}</strong>{% else %}<strong class="card-title">{{ pandal.name }}</strong>{% endif %}
+      <span class="card-address">⌖ &nbsp;{{ pandal.address|default:'Address coming soon.'|truncatechars:96 }}</span>
+      <span class="card-footer"><span class="card-link">View details</span><span class="card-arrow" aria-hidden="true">↗</span></span>
+    </span>
+  </a>
+  <form class="favorite-form favorite-form-card" method="post" action="{% url 'toggle_favorite' pandal.pk %}">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ return_url }}">
+    {% if pandal.pk in saved_pandal_ids %}
+      <button class="favorite-toggle favorite-toggle--card is-saved" type="submit" aria-label="Remove {{ pandal.name }} from saved pandals" aria-pressed="true" title="Remove from saved pandals"><span aria-hidden="true">♥</span></button>
+    {% else %}
+      <button class="favorite-toggle favorite-toggle--card" type="submit" aria-label="Save {{ pandal.name }}" aria-pressed="false" title="Save pandal"><span aria-hidden="true">♡</span></button>
+    {% endif %}
+  </form>
+</article>

@@ -1,0 +1,65 @@
+{% extends 'accounts/base.html' %}
+{% block title %}{% if pandal.name_marathi %}{{ pandal.name_marathi }}{% else %}{{ pandal.name }}{% endif %} — PandalFinder{% endblock %}
+{% block content %}
+<main class="directory detail-page">
+  <a class="back-link" href="{% url 'pandal_list' %}"><span aria-hidden="true">←</span> Back to Explore pandals</a>
+
+  <div class="detail-overview">
+    <div class="detail-photo-column">
+      {% if pandal.photo %}
+        <figure class="detail-photo-frame"><img class="detail-pandal-photo" src="{{ pandal.photo.url }}" alt="{{ pandal.name }} festival entrance"></figure>
+      {% else %}
+        <div class="detail-photo-placeholder" aria-hidden="true">✳</div>
+      {% endif %}
+    </div>
+
+    <section class="detail-summary" aria-label="Pandal details">
+      <div class="detail-meta-row">
+        <span class="detail-location-tag"><span aria-hidden="true">⌖</span> {{ pandal.city }}{% if pandal.area %} · {{ pandal.area }}{% endif %}</span>
+        <form class="favorite-form favorite-form-detail" method="post" action="{% url 'toggle_favorite' pandal.pk %}">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ return_url }}">
+          {% if pandal.pk in saved_pandal_ids %}
+            <button class="favorite-toggle favorite-toggle--detail is-saved" type="submit" aria-label="Remove {{ pandal.name }} from saved pandals" title="Remove from saved pandals" aria-pressed="true"><span aria-hidden="true">♥</span></button>
+          {% else %}
+            <button class="favorite-toggle favorite-toggle--detail" type="submit" aria-label="Save {{ pandal.name }}" title="Save pandal" aria-pressed="false"><span aria-hidden="true">♡</span></button>
+          {% endif %}
+        </form>
+      </div>
+      {% if pandal.name_marathi %}
+        <h1 lang="mr">{{ pandal.name_marathi }}</h1>
+        <p class="detail-en-name" lang="en">{{ pandal.name }}</p>
+      {% else %}
+        <h1>{{ pandal.name }}</h1>
+      {% endif %}
+
+      <div class="detail-actions">
+        {% if pandal.latitude and pandal.longitude %}
+          <a class="button button-dark detail-map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination={{ pandal.latitude }},{{ pandal.longitude }}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">⌖</span> Open in Google Maps <span aria-hidden="true">↗</span></a>
+        {% elif pandal.address %}
+          <a class="button button-dark detail-map-link" href="https://www.google.com/maps/search/?api=1&amp;query={{ pandal.address|urlencode }}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">⌖</span> Find on Google Maps <span aria-hidden="true">↗</span></a>
+        {% endif %}
+        {% if pandal.website_url %}
+          <a class="button detail-website-link" href="{{ pandal.website_url }}" target="_blank" rel="noopener noreferrer">Official website <span aria-hidden="true">↗</span></a>
+        {% else %}
+          <span class="detail-website-unavailable">No official website listed</span>
+        {% endif %}
+      </div>
+    </section>
+  </div>
+
+  <div class="detail-sections">
+    <section class="detail-section">
+      <span class="step-label">THE MANDAL</span>
+      <h2>About this pandal</h2>
+      {% if pandal.description %}{{ pandal.description|linebreaks }}{% else %}<p>More information about this mandal will be added here.</p>{% endif %}
+    </section>
+    <section class="detail-section detail-location-section">
+      <span class="step-label">PLAN YOUR VISIT</span>
+      <h2>Location</h2>
+      {% if pandal.address %}<p>{{ pandal.address }}</p>{% else %}<p>Address details are not available yet.</p>{% endif %}
+      {% if pandal.latitude and pandal.longitude %}<p class="detail-coordinates"><span>Coordinates</span><span>{{ pandal.latitude }}, {{ pandal.longitude }}</span></p>{% endif %}
+    </section>
+  </div>
+</main>
+{% endblock %}

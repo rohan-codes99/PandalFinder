@@ -1,0 +1,48 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf8f0">
+  <title>{% block title %}PandalFinder{% endblock %}</title>
+  <script>(()=>{const theme=localStorage.getItem('pandalfinder-theme')||'dark';document.documentElement.dataset.theme=theme;document.querySelector('meta[name="theme-color"]').content=theme==='dark'?'#111211':'#fbf8f0'})();</script>
+  <link rel="icon" href="{% static 'accounts/pandalfinder-mark.svg' %}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'accounts/site.css' %}?v=login-no-duplicate-signup-1">
+</head>
+<body class="{% if request.resolver_match.url_name == 'home' %}home-route{% elif request.resolver_match.url_name == 'login' %}login-route{% endif %}">
+  <header class="topbar"><a class="brand" href="{% url 'home' %}"><span class="brand-mark"><img class="brand-mark-image" src="{% static 'accounts/pandalfinder-mark.svg' %}" alt=""></span><span>Pandal<span class="brand-light">Finder</span></span></a>
+    <nav><a class="nav-icon-link" href="{% url 'home' %}" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10.5 9-7.5 9 7.5M5.5 9v11h13V9M9.5 20v-6h5v6"/></svg><span class="sr-only">Home</span></a><a class="nav-icon-link" href="{% url 'about' %}" aria-label="About" title="About"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></svg><span class="sr-only">About</span></a>{% if user.is_authenticated %}<a class="nav-icon-link" href="{% url 'pandal_list' %}" aria-label="Explore pandals" title="Explore pandals"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4.5 4.5"/></svg><span class="sr-only">Explore pandals</span></a><a class="nav-icon-link" href="{% url 'dashboard' %}" aria-label="My account" title="My account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg><span class="sr-only">My account</span></a>{% endif %}<button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to white theme" aria-pressed="true" title="Change color theme"><span class="theme-toggle-thumb"><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg><svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 15.1A8.6 8.6 0 0 1 8.9 3.6 8.7 8.7 0 1 0 20.4 15.1Z"></path><path d="m16.8 4 .45 1.25L18.5 5.7l-1.25.45-.45 1.25-.45-1.25-1.25-.45 1.25-.45L16.8 4Zm3.1 4.1.35.95 1 .35-1 .35-.35 1-.35-1-.95-.35.95-.35.35-.95Z"></path></svg></span><span class="sr-only">Toggle between dark and white theme</span></button>{% if user.is_authenticated %}<form method="post" action="{% url 'logout' %}" class="inline">{% csrf_token %}<button class="nav-button">Sign out</button></form>{% else %}<a href="{% url 'login' %}">Log in</a><a class="nav-cta" href="{% url 'signup' %}">Create account <span>↗</span></a>{% endif %}</nav>
+  </header>
+  {% if messages %}<div class="messages">{% for message in messages %}<div class="message">{{ message }}</div>{% endfor %}</div>{% endif %}
+  {% block content %}{% endblock %}
+  <footer class="site-footer">
+    <div class="site-footer-main">
+      <div class="footer-brand-panel">
+        <a class="brand footer-brand" href="{% url 'home' %}" aria-label="PandalFinder home"><span class="brand-mark"><img class="brand-mark-image" src="{% static 'accounts/pandalfinder-mark.svg' %}" alt=""></span></a>
+        <p>A simple guide to festival pandals near you.</p>
+      </div>
+      <nav class="footer-column" aria-label="About PandalFinder">
+        <h2>PandalFinder</h2>
+        <a href="{% url 'about' %}">About us</a>
+        <a href="{% url 'about' %}#faq">FAQs</a>
+        <a href="{% url 'about' %}#contact">Contact</a>
+      </nav>
+      <div class="footer-column footer-follow">
+        <h2>Follow</h2>
+        <p>Festival updates</p>
+        <div class="footer-social-icons" aria-label="Instagram and WhatsApp logos">
+          <span class="footer-social-mark" role="img" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle class="footer-social-dot" cx="17.5" cy="6.8" r="1"></circle></svg></span>
+          <span class="footer-social-mark" role="img" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 11.8a8.1 8.1 0 0 1-11.9 7.1L4 20l1.2-4A8.1 8.1 0 1 1 20.2 11.8Z"></path><path d="M9 8.5c.2-.5.5-.5.8-.5h.4c.2 0 .4.1.5.4l.6 1.4c.1.3.1.5-.1.7l-.5.6c-.2.2-.2.4-.1.6.4.7 1 1.3 1.7 1.7.3.2.5.2.7-.1l.6-.7c.2-.2.4-.3.7-.2l1.4.7c.3.1.4.3.4.5 0 .5-.3 1.2-.8 1.5-.5.4-1.1.5-1.8.3-1-.3-2.1-.9-3.1-1.9-.9-.9-1.6-2-1.8-3-.2-.7-.1-1.3.3-1.8Z"></path></svg></span>
+        </div>
+      </div>
+    </div>
+    <div class="site-footer-bottom"><span>© 2026 PandalFinder. All rights reserved.</span></div>
+    <div class="footer-wordmark" aria-hidden="true">PandalFinder</div>
+  </footer>
+  <script>(()=>{const toggle=document.getElementById('theme-toggle');const applyTheme=theme=>{document.documentElement.dataset.theme=theme;localStorage.setItem('pandalfinder-theme',theme);document.querySelector('meta[name="theme-color"]').content=theme==='dark'?'#111211':'#fbf8f0';toggle.classList.toggle('is-dark',theme==='dark');toggle.setAttribute('aria-pressed',theme==='dark'?'true':'false');toggle.setAttribute('aria-label',theme==='dark'?'Switch to white theme':'Switch to dark theme')};applyTheme(document.documentElement.dataset.theme||'dark');toggle.addEventListener('click',()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'))})();</script>
+  <script>(()=>{document.querySelectorAll('[data-password-toggle]').forEach(button=>{button.addEventListener('click',()=>{const input=document.getElementById(button.dataset.passwordToggle);if(!input)return;const show=input.type==='password';input.type=show?'text':'password';button.textContent=show?'Hide':'Show';button.setAttribute('aria-label',`${show?'Hide':'Show'} password`);button.setAttribute('aria-pressed',show?'true':'false')})})})();</script>
+</body>
+</html>

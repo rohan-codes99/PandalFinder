@@ -1,0 +1,39 @@
+{% extends 'accounts/base.html' %}
+{% block title %}Your profile — PandalFinder{% endblock %}
+{% block content %}
+<main class="dashboard profile-dashboard">
+  <section class="profile-heading">
+    <div class="profile-avatar">
+      {% if profile.profile_photo %}<img src="{{ profile.profile_photo.url }}" alt="{{ profile_name }}’s profile picture">
+      {% else %}<span>{{ profile_name|first|upper }}</span>{% endif %}
+    </div>
+    <div><span class="step-label">YOUR ACCOUNT</span><h1>{{ profile_name }}</h1><p>{% if profile.city %}{{ profile.city }} · {% endif %}Manage your PandalFinder profile.</p></div>
+  </section>
+
+  <section class="profile-panel">
+    <div class="profile-panel-heading"><div><span class="step-label">PROFILE DETAILS</span><h2>Edit your profile</h2><p class="profile-panel-intro">Add a photo and a few details so your account feels like yours.</p></div></div>
+    <form method="post" enctype="multipart/form-data" class="profile-form">{% csrf_token %}
+      {% if profile_form.non_field_errors %}<div class="form-errors">{{ profile_form.non_field_errors }}</div>{% endif %}
+      <div class="field"><label for="id_display_name">{{ profile_form.display_name.label }}</label>{{ profile_form.display_name }}{% if profile_form.display_name.errors %}<div class="field-error">{{ profile_form.display_name.errors|striptags }}</div>{% endif %}</div>
+      <div class="field"><label for="id_profile_photo">{{ profile_form.profile_photo.label }}</label>{{ profile_form.profile_photo }}<small>Choose a JPG, PNG, WEBP, or GIF image · up to 5 MB</small>{% if profile_form.profile_photo.errors %}<div class="field-error">{{ profile_form.profile_photo.errors|striptags }}</div>{% endif %}</div>
+      <div class="field"><label for="id_city">{{ profile_form.city.label }}</label>{{ profile_form.city }}{% if profile_form.city.errors %}<div class="field-error">{{ profile_form.city.errors|striptags }}</div>{% endif %}</div>
+      <div class="field"><label for="id_bio">{{ profile_form.bio.label }}</label>{{ profile_form.bio }}{% if profile_form.bio.errors %}<div class="field-error">{{ profile_form.bio.errors|striptags }}</div>{% endif %}</div>
+      <button class="button button-dark submit-button" type="submit">Save changes <span>↗</span></button>
+    </form>
+  </section>
+
+  <section class="dashboard-saved-section" aria-labelledby="saved-pandals-title">
+    <div class="dashboard-saved-heading">
+      <div><span class="step-label">YOUR COLLECTION</span><h2 id="saved-pandals-title">Saved pandals</h2><p>Keep the places you want to visit close at hand.</p></div>
+      <span class="saved-count">{{ saved_pandals|length }}</span>
+    </div>
+    {% if saved_pandals %}
+      <div class="pandal-grid saved-pandal-grid">
+        {% for pandal in saved_pandals %}{% include 'accounts/partials/pandal_card.html' with pandal=pandal %}{% endfor %}
+      </div>
+    {% else %}
+      <div class="saved-empty-state"><span class="saved-empty-heart" aria-hidden="true">♡</span><div><strong>Your saved list is empty</strong><p>Tap the heart on any pandal card to save a place here.</p></div><a href="{% url 'pandal_list' %}">Explore pandals <span aria-hidden="true">↗</span></a></div>
+    {% endif %}
+  </section>
+</main>
+{% endblock %}
