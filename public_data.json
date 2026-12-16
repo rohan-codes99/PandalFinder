@@ -1,0 +1,194 @@
+[
+  {
+    "model": "accounts.pandal",
+    "pk": 1,
+    "fields": {
+      "festival_category": "ganpati",
+      "name": "Lalbaugcha Raja Sarvajanik Ganeshotsav Mandal",
+      "name_marathi": "लालबागचा राजा सार्वजनिक गणेशोत्सव मंडळ",
+      "city": "Mumbai",
+      "area": "Lalbaug",
+      "address": "Shree Ganesh Nagar, Dr. Babasaheb Ambedkar Road, Lalbaug Market, Mumbai, Maharashtra 400012",
+      "description": "",
+      "photo": "pandals/lalbaugcha-raja.png",
+      "latitude": "18.991051441409500",
+      "longitude": "72.837454378971300",
+      "website_url": "https://lalbaugcharaja.com/en/",
+      "created_at": "2026-10-14T09:42:14.837Z"
+    }
+  },
+  {
+    "model": "accounts.pandal",
+    "pk": 2,
+    "fields": {
+      "festival_category": "ganpati",
+      "name": "Chinchpokli Sarvajanik Utsav Mandal",
+      "name_marathi": "चिंचपोकळी सार्वजनिक उत्सव मंडळ",
+      "city": "Mumbai",
+      "area": "Chinchpokli",
+      "address": "Dattaram Lad Marg, Chinchpokli, Mumbai, Maharashtra 400012",
+      "description": "",
+      "photo": "pandals/chinchpokli-chintamani-2026.png",
+      "latitude": "18.988312345680300",
+      "longitude": "72.833651366926400",
+      "website_url": "http://chinchpoklichachintamani.com/Mar/",
+      "created_at": "2026-10-18T12:11:56.958Z"
+    }
+  },
+  {
+    "model": "accounts.pandal",
+    "pk": 3,
+    "fields": {
+      "festival_category": "ganpati",
+      "name": "GSB Ganpati Matunga, GSB Seva Mandal",
+      "name_marathi": "जीएसबी गणपति माटुंगा, जीएसबी सेवा मंडल",
+      "city": "Mumbai",
+      "area": "Matunga East",
+      "address": "65/11, R.A. Kidwai Marg, near SNDT Women's College, Matunga East, Mumbai, Maharashtra 400019",
+      "description": "GSB Seva Mandal's annual Shree Ganeshotsav is held at Shree Sukriteendra Nagar, King's Circle, Mumbai.",
+      "photo": "pandals/gsb-seva-mandal-matunga.png",
+      "latitude": "19.029237246677300",
+      "longitude": "72.858514585460800",
+      "website_url": "https://www.gsbsevamandal.org/",
+      "created_at": "2026-10-28T08:59:37.157Z"
+    }
+  },
+  {
+    "model": "accounts.pandal",
+    "pk": 4,
+    "fields": {
+      "festival_category": "ganpati",
+      "name": "Girgaoncha Raja Ganesh Mandal",
+      "name_marathi": "गिरगावचा राजा गणेश मंडळ",
+      "city": "Mumbai",
+      "area": "Girgaon",
+      "address": "Nikadwari Lane, SV Sovani Path, Girgaon, Mumbai, Maharashtra 400004",
+      "description": "",
+      "photo": "pandals/girgaoncha-raja-ganesh-mandal.png",
+      "latitude": "18.955019898521900",
+      "longitude": "72.820847317400900",
+      "website_url": "https://girgaoncharaja.com/",
+      "created_at": "2026-10-28T09:10:23.735Z"
+    }
+  },
+  {
+    "model": "accounts.pandal",
+    "pk": 5,
+    "fields": {
+      "festival_category": "ganpati",
+      "name": "Andhericha Ganraj Shivaji Nagar Ganeshotsav Mandal",
+      "name_marathi": "अंधेरीचा गणराज शिवाजी नगर गणेशोत्सव मंडळ",
+      "city": "Mumbai",
+      "area": "Andheri West",
+      "address": "202, Juhu Versova Link Rd, New D. N. Nagar, Kapaswadi, Andheri West, Mumbai, Maharashtra 400053",
+      "description": "",
+      "photo": "pandals/andhericha-ganraj-shivaji-nagar.png",
+      "latitude": "19.118883448181700",
+      "longitude": "72.827720674866000",
+      "website_url": "",
+      "created_at": "2026-10-28T09:17:04.997Z"
+    }
+  },
+  {
+    "model": "accounts.pandal",
+    "pk": 6,
+    "fields": {
+      "festival_category": "durga_devi",
+      "name": "North Bombay Sarbojanin Durga Puja Samity",
+      "name_marathi": "नॉर्थ बॉम्बे सार्वजनिक दुर्गा पूजा समिती",
+      "city": "Mumbai",
+      "area": "Santacruz West, Juhu",
+      "address": "SNDT University Ground 1, Daulat Nagar, Santacruz, Juhu, Mumbai, Maharashtra 400049",
+      "description": "Community Durga Puja celebration organized by North Bombay Sarbojanin Durga Puja Samity.",
+      "photo": "pandals/north-bombay-sarbojanin-durga-puja-samity.png",
+      "latitude": "19.086594061088100",
+      "longitude": "72.833026238952400",
+      "website_url": "https://www.northbombaydurgapuja.com/",
+      "created_at": "2026-12-03T10:56:39.299Z"
+    }
+  },
+  {
+    "model": "accounts.pandal",
+    "pk": 7,
+    "fields": {
+      "festival_category": "durga_devi",
+      "name": "Powai Sarvajanin Durgotsav",
+      "name_marathi": "पवई सार्वजनिक दुर्गोत्सव",
+      "city": "Mumbai",
+      "area": "Powai",
+      "address": "Hiranandani Gardens, Powai, Mumbai, Maharashtra 400076",
+      "description": "Annual Sarvajanin Durgotsav organized by Powai Bengali Welfare Association at Hiranandani Gardens, Powai.",
+      "photo": "pandals/powai-sarvajanin-durgotsav.png",
+      "latitude": "19.116713400000000",
+      "longitude": "72.907663000000000",
+      "website_url": "https://pbwa.in/durgotsav/",
+      "created_at": "2026-12-03T10:58:59.496Z"
+    }
+  },
+  {
+    "model": "accounts.pandal",
+    "pk": 8,
+    "fields": {
+      "festival_category": "durga_devi",
+      "name": "Bengal Club Durga Puja",
+      "name_marathi": "बंगाल क्लब दुर्गा पूजा",
+      "city": "Mumbai",
+      "area": "Shivaji Park, Dadar West",
+      "address": "Veer Savarkar Marg, Shivaji Park, Dadar West, Mumbai, Maharashtra 400028",
+      "description": "Annual Durga Puja celebrated by Bengal Club at Shivaji Park, Dadar West.",
+      "photo": "pandals/bengal-club-durga-puja.png",
+      "latitude": "19.028126900000000",
+      "longitude": "72.837486500000000",
+      "website_url": "https://www.mumbaibengalclub.in/",
+      "created_at": "2026-12-03T10:58:59.5Z"
+    }
+  },
+  {
+    "model": "accounts.pandal",
+    "pk": 9,
+    "fields": {
+      "festival_category": "durga_devi",
+      "name": "Sanskriti Sarbojanin Durgotsav",
+      "name_marathi": "संस्कृती सार्वजनिक दुर्गोत्सव",
+      "city": "Mumbai",
+      "area": "Borivali East",
+      "address": "BMC Garden Kulupwadi (Meenatai Thackeray Udyan), next to Shri Shri Ravishankar Vidya Mandir, near Western Express Highway, Borivali East, Mumbai, Maharashtra 400066",
+      "description": "Annual Sarbojanin Durgotsav organized by Sanskriti Club. The listed venue is from the organizer's 2026 programme; please confirm the venue for the current festival year on its official website.",
+      "photo": "pandals/sanskriti-sarbojanin-durgotsav.png",
+      "latitude": "19.228266700000000",
+      "longitude": "72.865486600000000",
+      "website_url": "https://www.sanskriticlub.com/",
+      "created_at": "2026-12-03T10:58:59.504Z"
+    }
+  },
+  {
+    "model": "accounts.pandal",
+    "pk": 10,
+    "fields": {
+      "festival_category": "durga_devi",
+      "name": "Pragati Club Sarbojanin Sree Sree Durga Puja",
+      "name_marathi": "प्रगती क्लब सार्वजनिक श्री श्री दुर्गा पूजा",
+      "city": "Mumbai",
+      "area": "D.N. Nagar, Andheri West",
+      "address": "Smt. Jyotsna Harshad C. Villa Auditorium, Valia College, Cosmopolitan Education Society Road, near S.C.D. Barfiwala High School, D.N. Nagar, Andheri West, Mumbai, Maharashtra 400053",
+      "description": "Annual Sarbojanin Sree Sree Durga Puja organized by Pragati Club. This venue is from the organizer's 2026 programme; please confirm the venue for the current festival year on its official website.",
+      "photo": "pandals/pragati-club-durga-puja.png",
+      "latitude": "19.125159700000000",
+      "longitude": "72.829749000000000",
+      "website_url": "https://pragaticlub.org/",
+      "created_at": "2026-12-03T10:58:59.508Z"
+    }
+  },
+  {
+    "model": "accounts.founderprofile",
+    "pk": 1,
+    "fields": {
+      "name": "Rohan Rajguru",
+      "role": "Founder, PandalFinder",
+      "story": "I started PandalFinder to make it easier for people to discover the pandals and celebrations around them. This is a growing project, and I am glad you are here for the journey.",
+      "photo": "founder/rohan-rajguru.png",
+      "instagram_url": "https://www.instagram.com/mr_rohan__g6/",
+      "whatsapp_url": "https://wa.me/919004632951"
+    }
+  }
+]
